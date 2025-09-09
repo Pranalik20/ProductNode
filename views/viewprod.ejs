@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="text/javascript" src="ajax.js"></script>
+</head>
+<body>
+    <%- include("home.ejs") %>
+    <br><br>
+    <div class="container p-5" style="opacity: 20px; margin-right:160px;">
+    <div class="form-group">
+        <input type="text" name="name" value="" placeholder="Search by Name or category" style="margin-top: 10px;" class="form-control" onkeyup="searchProd(this.value)">
+        <!-- <input type="text" name="category" value="" placeholder="Search by category" style="margin-top: 10px;" class="form-control" onkeyup="searchProd(this.value)"> -->
+        <!-- <input type="text" name="category" value="" placeholder="Search by Category" style="margin-top: 10px;" class="form-control" onkeyup="searchProdcat(this.value)"> -->
+    </div>
+    <table class="table p-5" style="text-align: center; color:white; font-size: larger;">
+        <tr>
+            <th>Sr No</th>
+            <th>product Name</th>
+            <th>product category</th>
+            <th>product price</th>
+            <th>product quantity</th>
+            <th>Delete</th>
+            <th>Update</th>
+        </tr>
+        <tbody id="tblbody"> 
+        <%
+        if(prodList.length!=0){
+        prodList.forEach((item,index)=>{
+        %>
+        <tr>
+            <td><%=index+1 %></td>
+            <td><%=item.name%></td>
+            <td><%=item.category%></td>
+            <td><%=item.price%></td>
+            <td><%=item.quantity%></td>
+            <td><a href="/delprod?pid=<%=item.id %>"style="color: lightblue; text-decoration: none;" 
+                           onmouseover="this.style.color='red'" 
+                           onmouseout="this.style.color='lightblue'">🗑️Delete</a></td>
+           <td>
+            <a href="/updprod?id=<%= item.id %>&name=<%= item.name %>&category=<%= item.category %>&price=<%= item.price %>&quantity=<%= item.quantity %>"
+            style="color: lightblue; text-decoration: none;"
+            onmouseover="this.style.color='lightgreen'" 
+            onmouseout="this.style.color='lightblue'">
+            🔄Update
+            </a>
+            </td>
+         </tr>
+        <%
+        });
+        }
+        else{
+        %> 
+        <tr>
+            <td colspan="4">No Data Found in product Table</td>
+        </tr>
+        <%
+        }
+        %>
+        </tbody>
+    </table>
+    </div>
+</body>
+</html>

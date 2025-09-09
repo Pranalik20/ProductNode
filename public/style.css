@@ -1,0 +1,13 @@
+.control{
+    width: 600px;
+    height: 40px;
+    border-radius: 5px;
+    padding: 10px;
+    margin-left: 200px;
+
+}
+body{
+    background-image: url("https://tse3.mm.bing.net/th/id/OIP.Ow8YkJKouWhP7RV32tOwKwHaHa?w=800&h=800&rs=1&pid=ImgDetMain&o=7&rm=3");
+    background-size: cover;
+    background-repeat: no-repeat;
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include("home.ejs") %>
+    <br><br>
+
+    <form name="frm" action="/updateprod" method="post">
+    <div class="container p-5" style="opacity: 10px; margin-right:160px; ">
+         <div class="form-group">
+            <input type="hidden" class="form-control" name="id" value="<%= id%>">
+        </div>
+        <div class="form-group">
+            <input type="text" class="form-control" name="name" value="<%= name%>">
+        </div>
+        <div class="form-group">
+            <input type="text" class="form-control" name="category" placeholder="enter Product category" value="<%= category%>">
+        </div>
+        <div class="form-group">
+            <input type="text" class="form-control" name="price" placeholder="enter Product price" value="<%= price%>">
+        </div>
+        <div class="form-group">
+            <input type="text" class="form-control" name="quantity" placeholder="enter Product quantity" value="<%= quantity%>">
+        </div>
+        <div class="form-group">
+            <input type="submit" class="form-control" name="s" value="Update product " style="background-color: crimson; color: aliceblue;">
+        </div>
+        
+    </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<%- include("home.ejs") %>
+<br><br>
+<form name="frm" action="addprod" method="post">
+<div class="container p-5" style="opacity: 20px; margin-right:160px;">
+    <div class="form-group">
+        <input type="text" class="form-control control" name="name" value="" placeholder="enter Product name">
+    </div>
+     <div class="form-group">
+        <input type="text" class="form-control control" name="category" value="" placeholder="enter Product category">
+    </div>
+     <div class="form-group">
+        <input type="text" class="form-control control" name="price" value="" placeholder="enter Product price">
+    </div>
+     <div class="form-group">
+        <input type="text" class="form-control control" name="quantity" value="" placeholder="enter Product quantity">
+    </div>
+
+    <div class="form-group">
+        <input type="submit" class="control form-control" style="background-color:chartreuse; color:black;" name="s" value="Add New Product">
+    </div>
+
+    <%
+        if(msg.length!=0)
+        {
+    %>
+    <div class="alert alert-success" role="alert">
+         <%=msg%>
+    </div>
+    <%
+        }
+    %>
+
+    <script>
+    document.forms["frm"].onsubmit = function () {
+        let name = this.name.value.trim();
+        let category = this.category.value.trim();
+        let price = this.price.value.trim();
+        let quantity = this.quantity.value.trim();
+
+        if (!name || !category || !price || !quantity) {
+            alert("All fields are required!");
+            return false;
+        }
+        if (isNaN(price) || isNaN(quantity)) {
+            alert("Price and Quantity must be numbers!");
+            return false;
+        }
+        return true;
+    };
+</script>
+
+</form>
+</div>
+
+</body>
+</html>
